@@ -1,0 +1,26 @@
+module tb;
+
+    reg [7:0] A, B;
+    reg [2:0] shift;
+    reg dir;
+    wire [8:0] Y;
+
+    barrel_shifter_adder uut (
+        .A(A),
+        .B(B),
+        .shift(shift),
+        .dir(dir),
+        .Y(Y)
+    );
+
+    initial begin
+        A = 8; B = 3; shift = 2; dir = 0; // left shift
+        #10;
+
+        A = 10; B = 4; shift = 1; dir = 1; // right shift
+        #10;
+
+        $finish;
+    end
+
+endmodule

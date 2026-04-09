@@ -1,0 +1,19 @@
+module barrel_shifter_adder #(
+    parameter N = 8   // data width
+)(
+    input  [N-1:0] A,     // first operand
+    input  [N-1:0] B,     // second operand (to be shifted)
+    input  [$clog2(N)-1:0] shift, // shift amount
+    input  dir,           // 0 = left shift, 1 = right shift
+    output [N:0] Y        // result (N+1 bits for carry)
+);
+
+    wire [N-1:0] shifted_B;
+
+    // Barrel Shifter
+    assign shifted_B = (dir == 1'b0) ? (B << shift) : (B >> shift);
+
+    // Adder
+    assign Y = A + shifted_B;
+
+endmodule
